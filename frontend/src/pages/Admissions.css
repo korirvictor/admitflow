@@ -1,0 +1,667 @@
+
+.admissions-page {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  width: 100%;
+}
+
+.admissions-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.admissions-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: #5578a9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.admissions-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5b91d5;
+}
+
+.admissions-heading h1 {
+  margin: 0 0 6px;
+  color: #1c2b42;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.admissions-heading p {
+  margin: 0;
+  color: #8490a1;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.admissions-demo-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #e9edf3;
+  border-radius: 7px;
+  background: #fff;
+  color: #78879b;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admissions-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.admissions-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.admissions-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+
+.admissions-stat-icon.blue {
+  background: #edf3fc;
+  color: #4876ba;
+}
+
+.admissions-stat-icon.purple {
+  background: #f2effb;
+  color: #8065bc;
+}
+
+.admissions-stat-icon.green {
+  background: #eaf6f0;
+  color: #419b71;
+}
+
+.admissions-stat-icon.orange {
+  background: #fff4e9;
+  color: #d58a40;
+}
+
+.admissions-stat-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.admissions-stat-card span {
+  color: #8490a1;
+  font-size: 10px;
+}
+
+.admissions-stat-card strong {
+  color: #26364c;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.admissions-stat-card small {
+  color: #a0a9b5;
+  font-size: 9px;
+}
+
+.admissions-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 16px;
+  border: 1px solid #e7edf5;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #71839a;
+}
+
+.admissions-info-banner > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #6687b1;
+}
+
+.admissions-info-banner strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #536780;
+  font-size: 10px;
+}
+
+.admissions-info-banner p {
+  margin: 0;
+  color: #8492a4;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.admissions-workspace {
+  overflow: hidden;
+  border: 1px solid #e9edf3;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.admissions-tabs {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 21px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.admissions-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  min-height: 48px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: #8a97a8;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admissions-tabs button.active {
+  color: #4f76a6;
+}
+
+.admissions-tabs button.active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #6289ba;
+}
+
+.admissions-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 19px 21px 16px;
+}
+
+.admissions-toolbar h2 {
+  margin: 0 0 5px;
+  color: #26364c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admissions-toolbar p {
+  margin: 0;
+  color: #939eac;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.admissions-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.admissions-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 205px;
+  height: 37px;
+  padding: 0 10px;
+  border: 1px solid #e5eaf0;
+  border-radius: 7px;
+  background: #fff;
+  color: #8997a9;
+}
+
+.admissions-search:focus-within {
+  border-color: #8ca9cf;
+}
+
+.admissions-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #35465e;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.admissions-search input::placeholder {
+  color: #a5afbc;
+}
+
+.admissions-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 37px;
+  padding: 0 12px;
+  border: 1px solid #557eaf;
+  border-radius: 7px;
+  background: #557eaf;
+  color: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admissions-add-button:hover {
+  background: #466f9f;
+}
+
+.admissions-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admissions-table thead {
+  background: #f8f9fb;
+}
+
+.admissions-table th {
+  padding: 12px 15px;
+  color: #8390a1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+}
+
+.admissions-table th:first-child,
+.admissions-table td:first-child {
+  padding-left: 21px;
+}
+
+.admissions-table th:last-child,
+.admissions-table td:last-child {
+  padding-right: 21px;
+}
+
+.admissions-table td {
+  padding: 13px 15px;
+  border-top: 1px solid #f0f2f5;
+  color: #65758b;
+  font-size: 10px;
+}
+
+.admissions-primary-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admissions-primary-cell strong {
+  color: #35465e;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admissions-primary-cell small {
+  color: #9aa5b2;
+  font-size: 9px;
+}
+
+.admissions-code {
+  color: #567ba8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admissions-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.admissions-status.active,
+.admissions-status.configured {
+  background: #eaf6f0;
+  color: #419b71;
+}
+
+.admissions-status.draft,
+.admissions-status.pending {
+  background: #fff4e9;
+  color: #c88a42;
+}
+
+.admissions-status.closed {
+  background: #f1f2f4;
+  color: #7d8998;
+}
+
+.admissions-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid #e3eaf3;
+  border-radius: 6px;
+  background: #fff;
+  color: #6482a8;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admissions-icon-button:hover {
+  background: #f3f7fc;
+}
+
+.admissions-empty {
+  height: 100px;
+  text-align: center;
+  color: #96a1af !important;
+}
+
+.admissions-bottom-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 0 2px;
+  color: #929eac;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.admissions-bottom-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #8a9bb0;
+}
+
+.admissions-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(21, 34, 52, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.admissions-modal {
+  width: 100%;
+  max-width: 490px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 1px solid #e8edf3;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 15px 50px rgba(17, 31, 50, 0.16);
+}
+
+.admissions-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 19px 21px 16px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.admissions-modal-header span {
+  display: block;
+  margin-bottom: 6px;
+  color: #6685ad;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.admissions-modal-header h2 {
+  margin: 0;
+  color: #26364c;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.admissions-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: #f3f5f8;
+  color: #7c8999;
+  cursor: pointer;
+}
+
+.admissions-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 19px 21px;
+}
+
+.admissions-form-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #53647b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admissions-form-body input,
+.admissions-form-body select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #e3e9f0;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  color: #35465e;
+  font-family: inherit;
+  font-size: 10px;
+  box-sizing: border-box;
+}
+
+.admissions-form-body input:focus,
+.admissions-form-body select:focus {
+  border-color: #8ca9cf;
+}
+
+.admissions-form-body input::placeholder {
+  color: #a5afbc;
+}
+
+.admissions-form-body label small {
+  color: #929eac;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.admissions-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admissions-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 14px 21px 18px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.admissions-cancel-button,
+.admissions-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid #e3eaf3;
+  border-radius: 6px;
+  background: #fff;
+  color: #647b98;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admissions-submit-button {
+  border-color: #557eaf;
+  background: #557eaf;
+  color: #fff;
+}
+
+.admissions-submit-button:hover {
+  background: #466f9f;
+}
+
+.admissions-cancel-button:hover {
+  background: #f5f7fa;
+}
+
+.admissions-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 10px 21px;
+}
+
+.admissions-detail-body > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.admissions-detail-body span {
+  color: #8996a7;
+  font-size: 10px;
+}
+
+.admissions-detail-body strong {
+  color: #465a73;
+  font-size: 10px;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .admissions-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .admissions-heading,
+  .admissions-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admissions-toolbar-actions {
+    width: 100%;
+  }
+
+  .admissions-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .admissions-tabs {
+    gap: 15px;
+  }
+
+  .admissions-table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 520px) {
+  .admissions-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admissions-toolbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admissions-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .admissions-add-button {
+    width: 100%;
+  }
+
+  .admissions-demo-label {
+    align-self: flex-start;
+  }
+
+  .admissions-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admissions-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .admissions-modal-footer button {
+    width: 100%;
+  }
+}

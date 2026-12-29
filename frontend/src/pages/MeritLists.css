@@ -1,0 +1,636 @@
+
+.merit-page {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  color: #172033;
+}
+
+.merit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.merit-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.merit-heading h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.merit-heading p {
+  margin: 8px 0 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.merit-rules-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 13px;
+  color: #315fca;
+  background: #f0f5ff;
+  border: 1px solid #dce7ff;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.merit-rules-button:hover {
+  background: #e4edff;
+  border-color: #c7d9ff;
+}
+
+.merit-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.merit-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(20, 35, 60, 0.025);
+}
+
+.merit-summary-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.merit-summary-icon.blue {
+  color: #3568d4;
+  background: #edf3ff;
+}
+
+.merit-summary-icon.green {
+  color: #198754;
+  background: #eaf7f0;
+}
+
+.merit-summary-icon.amber {
+  color: #b7791f;
+  background: #fff7e8;
+}
+
+.merit-summary-icon.purple {
+  color: #7652bd;
+  background: #f3efff;
+}
+
+.merit-summary-card span {
+  display: block;
+  margin-bottom: 5px;
+  color: #7b8798;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.merit-summary-card strong {
+  color: #172033;
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.merit-information-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 16px;
+  color: #315b9f;
+  background: #f0f6ff;
+  border: 1px solid #dce9ff;
+  border-radius: 9px;
+}
+
+.merit-information-banner svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.merit-information-banner p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.merit-panel {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e9edf3;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(20, 35, 60, 0.025);
+}
+
+.merit-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 21px 22px;
+}
+
+.merit-panel-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.merit-panel-heading p {
+  margin: 6px 0 0;
+  color: #8590a0;
+  font-size: 12px;
+}
+
+.merit-record-count {
+  padding: 6px 10px;
+  color: #53647c;
+  background: #f3f6fa;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.merit-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) repeat(3, minmax(130px, 1fr));
+  gap: 11px;
+  padding: 0 22px 18px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.merit-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  height: 39px;
+  padding: 0 11px;
+  color: #8b96a6;
+  background: #fafbfd;
+  border: 1px solid #e6eaf0;
+  border-radius: 7px;
+}
+
+.merit-search input {
+  width: 100%;
+  min-width: 0;
+  color: #344054;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 11px;
+}
+
+.merit-search input::placeholder {
+  color: #a1aab7;
+}
+
+.merit-filters select {
+  width: 100%;
+  height: 39px;
+  padding: 0 10px;
+  color: #536174;
+  background: #fafbfd;
+  border: 1px solid #e6eaf0;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.merit-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.merit-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.merit-table thead {
+  background: #f8fafc;
+}
+
+.merit-table th {
+  padding: 13px 14px;
+  color: #778397;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.merit-table td {
+  padding: 15px 14px;
+  color: #596579;
+  border-top: 1px solid #f0f2f5;
+  font-size: 11px;
+}
+
+.merit-table td strong {
+  color: #253148;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.merit-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 29px;
+  height: 27px;
+  padding: 0 5px;
+  color: #315fca;
+  background: #edf3ff;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.merit-app-number {
+  color: #4668a9 !important;
+  font-weight: 600;
+}
+
+.merit-category {
+  display: inline-flex;
+  padding: 4px 7px;
+  color: #52647d;
+  background: #f0f3f8;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.merit-percentile {
+  color: #315fca !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.merit-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.merit-status.eligible {
+  color: #18794e;
+  background: #e8f6ee;
+}
+
+.merit-status.under-review {
+  color: #a66b13;
+  background: #fff5df;
+}
+
+.merit-status.tie-review {
+  color: #7652bd;
+  background: #f2edff;
+}
+
+.merit-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  color: #3568c9;
+  background: #f0f5ff;
+  border: 1px solid #e0eaff;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.merit-view-button:hover {
+  background: #e3edff;
+  border-color: #cbdcff;
+}
+
+.merit-empty {
+  height: 100px;
+  color: #8a94a3 !important;
+  text-align: center;
+}
+
+.merit-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(3px);
+}
+
+.merit-modal {
+  width: 100%;
+  max-width: 590px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 15px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.merit-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 21px;
+}
+
+.merit-modal-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 20px;
+}
+
+.merit-close-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #748094;
+  background: #f4f6f9;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.merit-rules-content h3 {
+  margin: 19px 0 7px;
+  color: #344054;
+  font-size: 12px;
+}
+
+.merit-rules-content p,
+.merit-rules-content li {
+  color: #68758a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.merit-rules-content p {
+  margin: 0;
+}
+
+.merit-rules-content ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.merit-rule-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 13px;
+  color: #946317;
+  background: #fff8e9;
+  border: 1px solid #f7e8c7;
+  border-radius: 8px;
+}
+
+.merit-rule-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.merit-rule-warning p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.merit-profile-banner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 15px;
+  background: #f8fafd;
+  border: 1px solid #edf0f4;
+  border-radius: 10px;
+}
+
+.merit-profile-banner div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.merit-profile-banner span,
+.merit-academic-grid span {
+  color: #8a94a3;
+  font-size: 10px;
+}
+
+.merit-profile-banner strong {
+  overflow-wrap: anywhere;
+  color: #354258;
+  font-size: 11px;
+}
+
+.merit-section-title {
+  margin: 22px 0 12px;
+  color: #344054;
+  font-size: 12px;
+}
+
+.merit-academic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.merit-academic-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px;
+  background: #fafbfd;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+}
+
+.merit-academic-grid strong {
+  overflow-wrap: anywhere;
+  color: #253148;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.merit-hsc-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 17px;
+  padding: 12px;
+  color: #315b9f;
+  background: #f0f6ff;
+  border: 1px solid #dce9ff;
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.merit-hsc-note svg {
+  flex-shrink: 0;
+}
+
+.merit-profile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #edf0f4;
+}
+
+.merit-profile-footer > span:first-child {
+  color: #778397;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .merit-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .merit-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .merit-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .merit-page {
+    gap: 18px;
+  }
+
+  .merit-heading {
+    align-items: flex-start;
+  }
+
+  .merit-heading h1 {
+    font-size: 22px;
+  }
+
+  .merit-heading p {
+    max-width: 290px;
+  }
+
+  .merit-rules-button {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .merit-summary-grid {
+    gap: 10px;
+  }
+
+  .merit-summary-card {
+    gap: 9px;
+    padding: 13px 10px;
+  }
+
+  .merit-summary-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .merit-summary-card span {
+    font-size: 9px;
+  }
+
+  .merit-summary-card strong {
+    font-size: 20px;
+  }
+
+  .merit-panel-heading {
+    align-items: flex-start;
+    padding: 17px 14px;
+  }
+
+  .merit-filters {
+    grid-template-columns: 1fr;
+    padding: 0 14px 15px;
+  }
+
+  .merit-search {
+    grid-column: auto;
+  }
+
+  .merit-table th,
+  .merit-table td {
+    padding: 12px;
+  }
+
+  .merit-modal {
+    padding: 18px;
+  }
+
+  .merit-profile-banner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .merit-academic-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
