@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import {
   CalendarDays,
   Building2,
@@ -13,6 +14,7 @@ import {
   Clock3,
   Info,
   X,
+  Trash2,
 } from "lucide-react";
 import "./Admissions.css";
 
@@ -34,6 +36,17 @@ type Branch = {
   degree: string;
   intake: number | null;
   status: "Configured" | "Pending";
+};
+
+type SeatAllocation = {
+  id: string;
+  category: string;
+  seats: number;
+};
+
+type SeatMatrix = {
+  branchId: string;
+  allocations: SeatAllocation[];
 };
 
 const initialCycles: AdmissionCycle[] = [
@@ -97,19 +110,35 @@ const initialBranches: Branch[] = [
 export default function Admissions() {
   const [cycles, setCycles] = useState(initialCycles);
   const [branches, setBranches] = useState(initialBranches);
-  const [activeTab, setActiveTab] = useState<"cycles" | "branches">("cycles");
+  const [seatMatrices, setSeatMatrices] = useState<SeatMatrix[]>([]);
+
+  const [activeTab, setActiveTab] = useState<
+    "cycles" | "branches" | "matrix"
+  >("cycles");
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCycle, setSelectedCycle] =
     useState<AdmissionCycle | null>(null);
+
   const [showCycleForm, setShowCycleForm] = useState(false);
   const [showBranchForm, setShowBranchForm] = useState(false);
   const [editingBranch, setEditingBranch] = useState<Branch | null>(null);
+
+  const [selectedBranchId, setSelectedBranchId] = useState("");
+  const [newCategory, setNewCategory] = useState("");
+  const [newSeatCount, setNewSeatCount] = useState("");
+  const [matrixMessage, setMatrixMessage] = useState("");
+  const [matrixMessageType, setMatrixMessageType] = useState<
+    "success" | "error"
+  >("success");
+
   const [cycleForm, setCycleForm] = useState({
     name: "",
     academicYear: "",
     startDate: "",
     endDate: "",
   });
+
   const [branchForm, setBranchForm] = useState({
     code: "",
     name: "",
@@ -146,7 +175,28 @@ export default function Admissions() {
     0
   );
 
-  const handleCreateCycle = (event: React.FormEvent<HTMLFormElement>) => {
+  const selectedBranch = branches.find(
+    (branch) => branch.id === selectedBranchId
+  );
+
+  const currentMatrix = seatMatrices.find(
+    (matrix) => matrix.branchId === selectedBranchId
+  );
+
+  const currentAllocations = currentMatrix?.allocations ?? [];
+
+  const allocatedSeats = currentAllocations.reduce(
+    (total, allocation) => total + allocation.seats,
+    0
+  );
+
+  const remainingSeats =
+    selectedBranch?.intake === null ||
+    selectedBranch?.intake === undefined
+      ? null
+      : selectedBranch.intake - allocatedSeats;
+
+  const handleCreateCycle = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (new Date(cycleForm.endDate) < new Date(cycleForm.startDate)) {
@@ -163,18 +213,21 @@ export default function Admissions() {
     };
 
     setCycles((previous) => [...previous, newCycle]);
+
     setCycleForm({
       name: "",
       academicYear: "",
       startDate: "",
       endDate: "",
     });
+
     setShowCycleForm(false);
   };
 
   const openBranchForm = (branch?: Branch) => {
     if (branch) {
       setEditingBranch(branch);
+
       setBranchForm({
         code: branch.code,
         name: branch.name,
@@ -183,6 +236,7 @@ export default function Admissions() {
       });
     } else {
       setEditingBranch(null);
+
       setBranchForm({
         code: "",
         name: "",
@@ -194,11 +248,13 @@ export default function Admissions() {
     setShowBranchForm(true);
   };
 
-  const handleSaveBranch = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSaveBranch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const intakeValue =
-      branchForm.intake.trim() === "" ? null : Number(branchForm.intake);
+      branchForm.intake.trim() === ""
+        ? null
+        : Number(branchForm.intake);
 
     if (
       intakeValue !== null &&
@@ -211,12 +267,32 @@ export default function Admissions() {
     if (
       branches.some(
         (branch) =>
-          branch.code.toLowerCase() === branchForm.code.trim().toLowerCase() &&
+          branch.code.toLowerCase() ===
+            branchForm.code.trim().toLowerCase() &&
           branch.id !== editingBranch?.id
       )
     ) {
       alert("A branch with this code already exists.");
       return;
+    }
+
+    // Prevent reducing an intake below its existing seat allocations.
+    if (editingBranch && intakeValue !== null) {
+      const existingAllocation = seatMatrices.find(
+        (matrix) => matrix.branchId === editingBranch.id
+      );
+
+      const allocated = (existingAllocation?.allocations ?? []).reduce(
+        (total, allocation) => total + allocation.seats,
+        0
+      );
+
+      if (intakeValue < allocated) {
+        alert(
+          `The intake cannot be lower than the ${allocated} seats already allocated to this branch.`
+        );
+        return;
+      }
     }
 
     if (editingBranch) {
@@ -225,9 +301,9 @@ export default function Admissions() {
           branch.id === editingBranch.id
             ? {
                 ...branch,
-                ...branchForm,
                 code: branchForm.code.trim(),
                 name: branchForm.name.trim(),
+                degree: branchForm.degree,
                 intake: intakeValue,
                 status: intakeValue === null ? "Pending" : "Configured",
               }
@@ -237,9 +313,9 @@ export default function Admissions() {
     } else {
       const newBranch: Branch = {
         id: `BR-${String(branches.length + 1).padStart(3, "0")}`,
-        ...branchForm,
         code: branchForm.code.trim(),
         name: branchForm.name.trim(),
+        degree: branchForm.degree,
         intake: intakeValue,
         status: intakeValue === null ? "Pending" : "Configured",
       };
@@ -251,11 +327,118 @@ export default function Admissions() {
     setEditingBranch(null);
   };
 
+  const handleAddAllocation = () => {
+    setMatrixMessage("");
+
+    if (!selectedBranch || selectedBranch.intake === null) {
+      setMatrixMessageType("error");
+      setMatrixMessage(
+        "Configure an approved branch intake before adding allocations."
+      );
+      return;
+    }
+
+    const category = newCategory.trim();
+
+    if (!category) {
+      setMatrixMessageType("error");
+      setMatrixMessage("Enter a category name.");
+      return;
+    }
+
+    if (newSeatCount.trim() === "") {
+      setMatrixMessageType("error");
+      setMatrixMessage("Enter the number of seats.");
+      return;
+    }
+
+    const seats = Number(newSeatCount);
+
+    if (!Number.isInteger(seats) || seats < 0) {
+      setMatrixMessageType("error");
+      setMatrixMessage("Enter a valid non-negative whole number.");
+      return;
+    }
+
+    if (
+      currentAllocations.some(
+        (allocation) =>
+          allocation.category.toLowerCase() === category.toLowerCase()
+      )
+    ) {
+      setMatrixMessageType("error");
+      setMatrixMessage("This category has already been added.");
+      return;
+    }
+
+    if (allocatedSeats + seats > selectedBranch.intake) {
+      setMatrixMessageType("error");
+      setMatrixMessage(
+        "This allocation exceeds the branch's approved intake."
+      );
+      return;
+    }
+
+    const updatedAllocations = [
+      ...currentAllocations,
+      {
+        id: `SEAT-${crypto.randomUUID()}`,
+        category,
+        seats,
+      },
+    ];
+
+    setSeatMatrices((previous) => {
+      const existing = previous.some(
+        (matrix) => matrix.branchId === selectedBranchId
+      );
+
+      return existing
+        ? previous.map((matrix) =>
+            matrix.branchId === selectedBranchId
+              ? { ...matrix, allocations: updatedAllocations }
+              : matrix
+          )
+        : [
+            ...previous,
+            {
+              branchId: selectedBranchId,
+              allocations: updatedAllocations,
+            },
+          ];
+    });
+
+    setNewCategory("");
+    setNewSeatCount("");
+    setMatrixMessageType("success");
+    setMatrixMessage("Category allocation added successfully.");
+  };
+
+  const handleRemoveAllocation = (allocationId: string) => {
+    setSeatMatrices((previous) =>
+      previous.map((matrix) =>
+        matrix.branchId === selectedBranchId
+          ? {
+              ...matrix,
+              allocations: matrix.allocations.filter(
+                (allocation) => allocation.id !== allocationId
+              ),
+            }
+          : matrix
+      )
+    );
+
+    setMatrixMessageType("success");
+    setMatrixMessage("Allocation removed.");
+  };
+
   return (
     <div className="admissions-page">
       <div className="admissions-heading">
         <div>
-          <div className="admissions-eyebrow">INSTITUTIONAL CONFIGURATION</div>
+          <div className="admissions-eyebrow">
+            INSTITUTIONAL CONFIGURATION
+          </div>
           <h1>Admissions</h1>
           <p>
             Configure academic admission cycles, programme branches and
@@ -322,7 +505,8 @@ export default function Admissions() {
           <p>
             Branch names and admission cycles shown here are demonstration
             records. Actual institute programmes, sanctioned intake and
-            category-wise seat matrices must be confirmed before production use.
+            category-wise seat matrices must be confirmed before production
+            use.
           </p>
         </div>
       </div>
@@ -350,50 +534,64 @@ export default function Admissions() {
             <Layers3 size={15} />
             Programme Branches
           </button>
+
+          <button
+            className={activeTab === "matrix" ? "active" : ""}
+            onClick={() => {
+              setActiveTab("matrix");
+              setSearchTerm("");
+              setMatrixMessage("");
+            }}
+          >
+            <Layers3 size={15} />
+            Seat Matrix
+          </button>
         </div>
 
-        <div className="admissions-toolbar">
-          <div>
-            <h2>
-              {activeTab === "cycles"
-                ? "Admission Cycle Register"
-                : "Programme Branch Register"}
-            </h2>
-            <p>
-              {activeTab === "cycles"
-                ? "Manage academic admission periods and their status."
-                : "Maintain programme records and their approved intake."}
-            </p>
-          </div>
-
-          <div className="admissions-toolbar-actions">
-            <div className="admissions-search">
-              <Search size={15} />
-              <input
-                type="text"
-                placeholder={
-                  activeTab === "cycles"
-                    ? "Search cycles..."
-                    : "Search branches..."
-                }
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-              />
+        {activeTab !== "matrix" && (
+          <div className="admissions-toolbar">
+            <div>
+              <h2>
+                {activeTab === "cycles"
+                  ? "Admission Cycle Register"
+                  : "Programme Branch Register"}
+              </h2>
+              <p>
+                {activeTab === "cycles"
+                  ? "Manage academic admission periods and their status."
+                  : "Maintain programme records and their approved intake."}
+              </p>
             </div>
 
-            <button
-              className="admissions-add-button"
-              onClick={() =>
-                activeTab === "cycles"
-                  ? setShowCycleForm(true)
-                  : openBranchForm()
-              }
-            >
-              <Plus size={15} />
-              {activeTab === "cycles" ? "New Cycle" : "Add Branch"}
-            </button>
+            <div className="admissions-toolbar-actions">
+              <div className="admissions-search">
+                <Search size={15} />
+                <input
+                  type="text"
+                  placeholder={
+                    activeTab === "cycles"
+                      ? "Search cycles..."
+                      : "Search branches..."
+                  }
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                />
+              </div>
+
+              <button
+                className="admissions-add-button"
+                onClick={() =>
+                  activeTab === "cycles"
+                    ? setShowCycleForm(true)
+                    : openBranchForm()
+                }
+              >
+                <Plus size={15} />
+                {activeTab === "cycles" ? "New Cycle" : "Add Branch"}
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         {activeTab === "cycles" ? (
           <div className="admissions-table-wrapper">
@@ -409,6 +607,7 @@ export default function Admissions() {
                   <th>Action</th>
                 </tr>
               </thead>
+
               <tbody>
                 {filteredCycles.map((cycle) => (
                   <tr key={cycle.id}>
@@ -451,7 +650,7 @@ export default function Admissions() {
               </tbody>
             </table>
           </div>
-        ) : (
+        ) : activeTab === "branches" ? (
           <div className="admissions-table-wrapper">
             <table className="admissions-table">
               <thead>
@@ -464,11 +663,14 @@ export default function Admissions() {
                   <th>Action</th>
                 </tr>
               </thead>
+
               <tbody>
                 {filteredBranches.map((branch) => (
                   <tr key={branch.id}>
                     <td>
-                      <span className="admissions-code">{branch.code}</span>
+                      <span className="admissions-code">
+                        {branch.code}
+                      </span>
                     </td>
                     <td>
                       <div className="admissions-primary-cell">
@@ -511,6 +713,240 @@ export default function Admissions() {
               </tbody>
             </table>
           </div>
+        ) : (
+          <div className="seat-matrix-panel">
+            <div className="seat-matrix-heading">
+              <div>
+                <h2>Category-wise Seat Matrix</h2>
+                <p>
+                  Configure category allocations against the approved
+                  programme intake.
+                </p>
+              </div>
+
+              <span className="admissions-status pending">
+                Demonstration
+              </span>
+            </div>
+
+            <div className="seat-matrix-selector">
+              <label htmlFor="matrix-branch">
+                Select Programme / Branch
+              </label>
+
+              <select
+                id="matrix-branch"
+                value={selectedBranchId}
+                onChange={(event) => {
+                  setSelectedBranchId(event.target.value);
+                  setMatrixMessage("");
+                  setNewCategory("");
+                  setNewSeatCount("");
+                }}
+              >
+                <option value="">Select a branch</option>
+
+                {branches.map((branch) => (
+                  <option key={branch.id} value={branch.id}>
+                    {branch.code} - {branch.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {!selectedBranch ? (
+              <div className="seat-matrix-empty">
+                <Layers3 size={27} />
+                <strong>Select a programme branch</strong>
+                <p>
+                  Choose a branch above to view and configure its category-wise
+                  seat allocation.
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="seat-matrix-summary">
+                  <div>
+                    <span>Approved Intake</span>
+                    <strong>
+                      {selectedBranch.intake === null
+                        ? "Not configured"
+                        : selectedBranch.intake.toLocaleString()}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>Allocated Seats</span>
+                    <strong>{allocatedSeats.toLocaleString()}</strong>
+                  </div>
+
+                  <div>
+                    <span>Remaining Seats</span>
+                    <strong>
+                      {remainingSeats === null
+                        ? "—"
+                        : remainingSeats.toLocaleString()}
+                    </strong>
+                  </div>
+                </div>
+
+                {selectedBranch.intake === null ? (
+                  <div className="seat-matrix-notice">
+                    <Info size={17} />
+                    <p>
+                      This branch does not have an approved intake figure yet.
+                      Configure its intake under Programme Branches before
+                      adding category allocations.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="seat-matrix-form">
+                      <div>
+                        <label htmlFor="seat-category">Category</label>
+                        <input
+                          id="seat-category"
+                          type="text"
+                          value={newCategory}
+                          onChange={(event) =>
+                            setNewCategory(event.target.value)
+                          }
+                          placeholder="Enter category name"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="seat-count">Number of Seats</label>
+                        <input
+                          id="seat-count"
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={newSeatCount}
+                          onChange={(event) =>
+                            setNewSeatCount(event.target.value)
+                          }
+                          placeholder="Enter seat count"
+                        />
+                      </div>
+
+                      <button
+                        className="admissions-add-button"
+                        onClick={handleAddAllocation}
+                      >
+                        <Plus size={15} />
+                        Add Allocation
+                      </button>
+                    </div>
+
+                    {matrixMessage && (
+                      <div
+                        className={`seat-matrix-message ${matrixMessageType}`}
+                      >
+                        <Info size={15} />
+                        {matrixMessage}
+                      </div>
+                    )}
+
+                    <div className="seat-matrix-table-heading">
+                      <div>
+                        <h3>Seat Allocations</h3>
+                        <p>
+                          {selectedBranch.code} · {selectedBranch.name}
+                        </p>
+                      </div>
+
+                      <span>
+                        {currentAllocations.length}{" "}
+                        {currentAllocations.length === 1
+                          ? "category"
+                          : "categories"}
+                      </span>
+                    </div>
+
+                    <div className="admissions-table-wrapper">
+                      <table className="admissions-table">
+                        <thead>
+                          <tr>
+                            <th>Category</th>
+                            <th>Allocated Seats</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+                          {currentAllocations.map((allocation) => (
+                            <tr key={allocation.id}>
+                              <td>
+                                <strong>{allocation.category}</strong>
+                              </td>
+                              <td>{allocation.seats}</td>
+                              <td>
+                                <button
+                                  className="admissions-icon-button"
+                                  title="Remove allocation"
+                                  onClick={() =>
+                                    handleRemoveAllocation(allocation.id)
+                                  }
+                                >
+                                  <Trash2 size={15} />
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+
+                          {currentAllocations.length === 0 && (
+                            <tr>
+                              <td
+                                colSpan={3}
+                                className="admissions-empty"
+                              >
+                                No category allocations have been added.
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="seat-matrix-capacity">
+                      <div>
+                        <span>Intake utilisation</span>
+                        <strong>
+                          {selectedBranch.intake === 0
+                            ? "0%"
+                            : `${Math.round(
+                                (allocatedSeats / selectedBranch.intake) * 100
+                              )}%`}
+                        </strong>
+                      </div>
+
+                      <div className="seat-matrix-progress">
+                        <div
+                          style={{
+                            width:
+                              selectedBranch.intake === 0
+                                ? "0%"
+                                : `${Math.min(
+                                    100,
+                                    (allocatedSeats /
+                                      selectedBranch.intake) *
+                                      100
+                                  )}%`,
+                          }}
+                        />
+                      </div>
+
+                      <p>
+                        {remainingSeats} seats remaining out of{" "}
+                        {selectedBranch.intake} approved seats.
+                      </p>
+                    </div>
+                  </>
+                )}
+              </>
+            )}
+          </div>
         )}
       </div>
 
@@ -537,6 +973,7 @@ export default function Admissions() {
                 <span>ADMISSION CONFIGURATION</span>
                 <h2>Create Admission Cycle</h2>
               </div>
+
               <button
                 className="admissions-close-button"
                 onClick={() => setShowCycleForm(false)}
@@ -619,7 +1056,11 @@ export default function Admissions() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="admissions-submit-button">
+
+                <button
+                  type="submit"
+                  className="admissions-submit-button"
+                >
                   Create Cycle
                 </button>
               </div>
@@ -640,8 +1081,11 @@ export default function Admissions() {
             <div className="admissions-modal-header">
               <div>
                 <span>PROGRAMME CONFIGURATION</span>
-                <h2>{editingBranch ? "Edit Branch" : "Add Programme Branch"}</h2>
+                <h2>
+                  {editingBranch ? "Edit Branch" : "Add Programme Branch"}
+                </h2>
               </div>
+
               <button
                 className="admissions-close-button"
                 onClick={() => setShowBranchForm(false)}
@@ -729,7 +1173,11 @@ export default function Admissions() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="admissions-submit-button">
+
+                <button
+                  type="submit"
+                  className="admissions-submit-button"
+                >
                   Save Branch
                 </button>
               </div>
@@ -752,6 +1200,7 @@ export default function Admissions() {
                 <span>ADMISSION CYCLE DETAILS</span>
                 <h2>{selectedCycle.name}</h2>
               </div>
+
               <button
                 className="admissions-close-button"
                 onClick={() => setSelectedCycle(null)}
@@ -766,22 +1215,27 @@ export default function Admissions() {
                 <span>Cycle reference</span>
                 <strong>{selectedCycle.id}</strong>
               </div>
+
               <div>
                 <span>Academic year</span>
                 <strong>{selectedCycle.academicYear}</strong>
               </div>
+
               <div>
                 <span>Start date</span>
                 <strong>{selectedCycle.startDate}</strong>
               </div>
+
               <div>
                 <span>End date</span>
                 <strong>{selectedCycle.endDate}</strong>
               </div>
+
               <div>
                 <span>Current status</span>
                 <strong>{selectedCycle.status}</strong>
               </div>
+
               <div>
                 <span>Configured branches</span>
                 <strong>{selectedCycle.branches}</strong>
