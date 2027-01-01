@@ -35,3 +35,6 @@ Desktop.ini
 *.tmp
 *.bak
 *.swp
+
+# Local technical handover
+ADMITFLOW_TECHNICAL_HANDOVER.md
