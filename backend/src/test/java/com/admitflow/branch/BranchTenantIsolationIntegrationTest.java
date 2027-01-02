@@ -98,8 +98,12 @@ class BranchTenantIsolationIntegrationTest {
     }
 
     private RequestPostProcessor authenticatedStaff(Long institutionId) {
-        StaffPrincipal principal = new StaffPrincipal(100L, institutionId);
-
+        StaffPrincipal principal = new StaffPrincipal(
+        100L,
+        institutionId,
+        "staff@example.com",
+        List.of("ROLE_STAFF")
+);
         UsernamePasswordAuthenticationToken authentication =
                 new UsernamePasswordAuthenticationToken(
                         principal,

@@ -10,17 +10,29 @@ import org.springframework.stereotype.Component;
 public class CurrentStaff {
 
     public StaffPrincipal get() {
+
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication == null
-                || !authentication.isAuthenticated()
-                || !(authentication.getPrincipal() instanceof StaffPrincipal staffPrincipal)) {
+        if (authentication == null || !authentication.isAuthenticated()) {
             throw new AuthenticationCredentialsNotFoundException(
                     "Authenticated institution staff identity is required."
             );
         }
 
-        return staffPrincipal;
+        Object principal = authentication.getPrincipal();
+
+        if (principal instanceof StaffUserDetails staffUserDetails) {
+            return staffUserDetails.getStaffPrincipal();
+        }
+
+        // Retain support for existing tenant-isolation tests.
+        if (principal instanceof StaffPrincipal staffPrincipal) {
+            return staffPrincipal;
+        }
+
+        throw new AuthenticationCredentialsNotFoundException(
+                "Authenticated institution staff identity is required."
+        );
     }
 }

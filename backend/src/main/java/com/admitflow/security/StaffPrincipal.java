@@ -1,9 +1,13 @@
 
 package com.admitflow.security;
 
+import java.util.List;
+
 public record StaffPrincipal(
         Long userId,
-        Long institutionId
+        Long institutionId,
+        String email,
+        List<String> roles
 ) {
 
     public StaffPrincipal {
@@ -16,5 +20,11 @@ public record StaffPrincipal(
                     "An institution staff member must belong to an institution."
             );
         }
+
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Email is required.");
+        }
+
+        roles = List.copyOf(roles);
     }
 }
